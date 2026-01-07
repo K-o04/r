@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Vishakha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  height:100%;
+  overflow:hidden;
+  font-family:'Inter',sans-serif;
+  color:#fff;
+}
+
+/* MAROON BACKGROUND */
+body{
+  background:radial-gradient(circle at top,#5b1a24,#2a0a12 70%);
+}
+
+/* START SCREEN */
+#start{
+  position:fixed;
+  inset:0;
+  background:#2a0a12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  letter-spacing:.3em;
+  cursor:pointer;
+  z-index:10;
+  color:#e0cfcf;
+}
+
+/* CENTER CONTENT */
+.container{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+}
+
+h2{
+  letter-spacing:.25em;
+  font-size:.9rem;
+  opacity:.7;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,7vw,4.2rem);
+  margin:1rem 0;
+  animation:glow 4s infinite;
+}
+
+p{
+  max-width:600px;
+  line-height:1.8;
+  color:#f0e6e6;
+}
+
+@keyframes glow{
+  0%,100%{text-shadow:0 0 10px rgba(255,200,200,.3)}
+  50%{text-shadow:0 0 25px rgba(255,200,200,.6)}
+}
+
+/* FLOATING ITEMS */
+.float{
+  position:fixed;
+  font-size:22px;
+  opacity:.35;
+  animation:floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-130vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">TAP TO BEGIN</div>
+
+<div class="container">
+  <div>
+    <h2>HAPPY BIRTHDAY</h2>
+    <h1>Vishakha</h1>
+    <p>
+      Wishing you a day full of calm moments,  
+      warm smiles, and memories that stay with you.  
+      Some people make everything softer just by being there.
+    </p>
+  </div>
+</div>
+
+<!-- 🎵 MUSIC (MOBILE SAFE) -->
+<audio id="bgMusic" preload="auto" loop playsinline>
+  <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const start = document.getElementById("start");
+const music = document.getElementById("bgMusic");
+
+/* USER TAP — REQUIRED FOR MOBILE AUDIO */
+start.onclick = () => {
+  start.style.display = "none";
+
+  /* ✅ MOBILE AUDIO FIX */
+  music.currentTime = 0;
+  music.volume = 0.6;      // MUST be audible immediately
+  music.play().catch(()=>{});
+
+  /* OPTIONAL SOFT FADE */
+  let v = 0.6;
+  const fade = setInterval(()=>{
+    v = Math.min(v + 0.01, 0.8);
+    music.volume = v;
+    if(v >= 0.8) clearInterval(fade);
+  }, 200);
+
+  /* START FLOATING AFTER 2s */
+  setTimeout(startFloating, 2000);
+};
+
+/* CALM FLOATING FLOWERS + STARS */
+function startFloating(){
+  const emojis = ["✨","🌸","⭐"];
+  setInterval(()=>{
+    const e = document.createElement("div");
+    e.className = "float";
+    e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100 + "%";
+    e.style.top = (70 + Math.random()*20) + "%";
+    e.style.animationDuration = (18 + Math.random()*8) + "s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(), 26000);
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
